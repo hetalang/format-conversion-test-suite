@@ -1,0 +1,104 @@
+npx fcts sbml-report --source=cases/index \
+    --input-field=sbmlL2V5Path \
+    --target=results/l2v5 \
+    --concurrency=4 \
+    --skip-component-tags=StoichiometryMath,CSymbolDelay,EventWithDelay,AlgebraicRule \
+    --skip-test-tags=FastReaction,VolumeConcentrationRates
+
+npx fcts sbml-report --source=cases/index \
+    --input-field=sbmlL3V2Path \
+    --target=results/l3v2 \
+    --concurrency=4 \
+    --skip-component-tags=CSymbolDelay,EventWithDelay,AlgebraicRule,CSymbolRateOf,comp:Deletion,comp:ModelDefinition,comp:Port,comp:ReplacedBy,comp:ReplacedElement,comp:SBaseRef,comp:Submodel,fbc:FluxBound,fbc:FluxObjective,fbc:Objective,EventPriority \
+    --skip-test-tags=AssignedVariableStoichiometry,AssignedConstantStoichiometry,SpeciesReferenceInMath,NoMathML,comp:SubmodelOutput,fbc:BoundEqual,fbc:BoundGreaterEqual,fbc:BoundLessEqual,fbc:MaximizeObjective,fbc:MinimizeObjective,fbc:NonStrict,BoolNumericSwap,VolumeConcentrationRates \
+    --limit=64 \
+    --skip=900 \
+
+npx fcts sbml-report --source=cases/index \
+    --input-field=sbmlL3V1Path \
+    --target=results/l3v1 \
+    --concurrency=4 \
+    --skip-component-tags=CSymbolDelay,EventWithDelay,AlgebraicRule,CSymbolRateOf,comp:Deletion,comp:ModelDefinition,comp:Port,comp:ReplacedBy,comp:ReplacedElement,comp:SBaseRef,comp:Submodel,fbc:FluxBound,fbc:FluxObjective,fbc:Objective,EventPriority \
+    --skip-test-tags=AssignedVariableStoichiometry,AssignedConstantStoichiometry,SpeciesReferenceInMath,NoMathML,comp:SubmodelOutput,fbc:BoundEqual,fbc:BoundGreaterEqual,fbc:BoundLessEqual,fbc:MaximizeObjective,fbc:MinimizeObjective,fbc:NonStrict,FastReaction,VolumeConcentrationRates \
+    --skip=900 \
+    --limit=64
+
+###
+
+"/c/Program Files/R/R-4.4.1/bin/R.exe" CMD INSTALL /y/DynMSR
+
+npx fcts sbml-dynmsr-simulation --source=cases/index \
+    --input-field=sbmlL2V5Path \
+    --target=results/dynms-simulation-first-new \
+    --skip-component-tags=StoichiometryMath,CSymbolDelay,EventWithDelay,AlgebraicRule \
+    --skip-test-tags=FastReaction,VolumeConcentrationRates \
+    --concurrency=4 \
+    --limit=6
+
+###
+
+npx fcts sbml-hetasimulator-simulation --source=cases/index \
+  --input-field=sbmlL2V5Path \
+  --target=results/hetasimulator-simulation-short \
+  --skip-component-tags=StoichiometryMath,CSymbolDelay,EventWithDelay,AlgebraicRule \
+  --skip-test-tags=FastReaction,VolumeConcentrationRates \
+  --useCSwitcher \
+  --concurrency=4 \
+  --skip=900 \
+  --limit=70
+
+npx fcts sbml-hetasimulator-simulation --source=cases/index \
+    --input-field=sbmlL3V1Path \
+    --target=results/l3v1 \
+    --useCSwitcher \
+    --concurrency=4 \
+    --skip-component-tags=CSymbolDelay,EventWithDelay,AlgebraicRule,CSymbolRateOf,comp:Deletion,comp:ModelDefinition,comp:Port,comp:ReplacedBy,comp:ReplacedElement,comp:SBaseRef,comp:Submodel,fbc:FluxBound,fbc:FluxObjective,fbc:Objective,EventPriority \
+    --skip-test-tags=AssignedVariableStoichiometry,AssignedConstantStoichiometry,SpeciesReferenceInMath,NoMathML,comp:SubmodelOutput,fbc:BoundEqual,fbc:BoundGreaterEqual,fbc:BoundLessEqual,fbc:MaximizeObjective,fbc:MinimizeObjective,fbc:NonStrict,FastReaction,VolumeConcentrationRates
+
+###
+
+npx fcts sbml-dbsolve-simulation --source=cases/index \
+  --target=results/dbsolve-simulation-100 \
+  --dbsolve='Y:/_foreign code/dbsolve-folders-only/Projects2/Projects/DBSolve/DBSolveOptimum/build/cli/Win64/dbsolve-cli.exe' \
+  --julia='C:/Users/evgen/.julia/juliaup/julia-1.12.7+0.x64.w64.mingw32/bin/julia.exe' \
+  --skip-component-tags=StoichiometryMath,CSymbolDelay,EventWithDelay,AlgebraicRule \
+  --skip-test-tags=FastReaction,VolumeConcentrationRates \
+  --limit=100
+
+###
+
+npx fcts sbml-heta-dbsolve-simulation --source=cases/index \
+  --input-field=sbmlL2V1Path \
+  --target=results/heta-dbsolve-l2v1-first \
+  --dbsolve='Y:/_foreign code/dbsolve-folders-only/Projects2/Projects/DBSolve/DBSolveOptimum/build/cli/Win64/dbsolve-cli.exe' \
+  --julia='C:/Users/evgen/.julia/juliaup/julia-1.12.7+0.x64.w64.mingw32/bin/julia.exe' \
+  --skip-component-tags=StoichiometryMath,CSymbolDelay,EventWithDelay,AlgebraicRule \
+  --skip-test-tags=FastReaction,VolumeConcentrationRates \
+  --limit=10
+
+npx fcts sbml-heta-dbsolve-simulation --source=cases/index \
+  --input-field=sbmlL2V5Path \
+  --target=results/heta-dbsolve-l2v5-first \
+  --dbsolve='Y:/_foreign code/dbsolve-folders-only/Projects2/Projects/DBSolve/DBSolveOptimum/build/cli/Win64/dbsolve-cli.exe' \
+  --julia='C:/Users/evgen/.julia/juliaup/julia-1.12.7+0.x64.w64.mingw32/bin/julia.exe' \
+  --skip-component-tags=StoichiometryMath,CSymbolDelay,EventWithDelay,AlgebraicRule \
+  --skip-test-tags=FastReaction,VolumeConcentrationRates \
+  --limit=10
+
+npx fcts sbml-heta-dbsolve-simulation --source=cases/index \
+  --input-field=sbmlL3V1Path \
+  --target=results/heta-dbsolve-l3v1-first \
+  --dbsolve='Y:/_foreign code/dbsolve-folders-only/Projects2/Projects/DBSolve/DBSolveOptimum/build/cli/Win64/dbsolve-cli.exe' \
+  --julia='C:/Users/evgen/.julia/juliaup/julia-1.12.7+0.x64.w64.mingw32/bin/julia.exe' \
+  --skip-component-tags=CSymbolDelay,EventWithDelay,AlgebraicRule,CSymbolRateOf,comp:Deletion,comp:ModelDefinition,comp:Port,comp:ReplacedBy,comp:ReplacedElement,comp:SBaseRef,comp:Submodel,fbc:FluxBound,fbc:FluxObjective,fbc:Objective,EventPriority \
+  --skip-test-tags=AssignedVariableStoichiometry,AssignedConstantStoichiometry,SpeciesReferenceInMath,NoMathML,comp:SubmodelOutput,fbc:BoundEqual,fbc:BoundGreaterEqual,fbc:BoundLessEqual,fbc:MaximizeObjective,fbc:MinimizeObjective,fbc:NonStrict,FastReaction,VolumeConcentrationRates \
+  --limit=10
+
+npx fcts sbml-heta-dbsolve-simulation --source=cases/index \
+  --input-field=sbmlL3V2Path \
+  --target=results/heta-dbsolve-first \
+  --dbsolve='Y:/_foreign code/dbsolve-folders-only/Projects2/Projects/DBSolve/DBSolveOptimum/build/cli/Win64/dbsolve-cli.exe' \
+  --julia='C:/Users/evgen/.julia/juliaup/julia-1.12.7+0.x64.w64.mingw32/bin/julia.exe' \
+  --skip-component-tags=CSymbolDelay,EventWithDelay,AlgebraicRule,CSymbolRateOf,comp:Deletion,comp:ModelDefinition,comp:Port,comp:ReplacedBy,comp:ReplacedElement,comp:SBaseRef,comp:Submodel,fbc:FluxBound,fbc:FluxObjective,fbc:Objective,EventPriority \
+  --skip-test-tags=AssignedVariableStoichiometry,AssignedConstantStoichiometry,SpeciesReferenceInMath,NoMathML,comp:SubmodelOutput,fbc:BoundEqual,fbc:BoundGreaterEqual,fbc:BoundLessEqual,fbc:MaximizeObjective,fbc:MinimizeObjective,fbc:NonStrict,BoolNumericSwap,VolumeConcentrationRates \
+  --limit=10

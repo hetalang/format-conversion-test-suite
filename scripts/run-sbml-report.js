@@ -58,11 +58,11 @@ const sbmlL3V2Defaults = [
   '#defineFunction sign { arguments: [x], math: "piecewise(-1, x < 0, 1, x > 0, 0)" };',
   '#defineFunction quotient { arguments: [x, y], math: "sign(x / y) * floor(abs(x / y))" };',
   '#defineFunction rem { arguments: [x, y], math: "x - y * sign(x / y) * floor(abs(x / y))" };',
-  '#defineFunction implies { arguments: [A, B], math: "(not A) or B" };',
 ];
 
 const supportedInputFields = new Set(['sbmlL2V5Path', 'sbmlL3V1Path', 'sbmlL3V2Path']);
 const sbmlDefaultsByInputField = {
+  sbmlL2V1Path: sbmlL2V5Defaults,
   sbmlL2V5Path: sbmlL2V5Defaults,
   sbmlL3V1Path: sbmlL3V1Defaults,
   sbmlL3V2Path: sbmlL3V2Defaults,

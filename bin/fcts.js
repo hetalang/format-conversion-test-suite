@@ -29,6 +29,7 @@ function parseOptions(argumentsList) {
 function printUsage() {
   console.log('Usage:');
   console.log('  fcts sbml-dbsolve-simulation --source=<index> --target=<directory> --dbsolve=<exe> [--julia=<exe>] [--skip=<number>] [--limit=<number>]');
+  console.log('  fcts sbml-heta-dbsolve-simulation --source=<index> --target=<directory> --dbsolve=<exe> [--input-field=sbmlL2V1Path|sbmlL2V5Path|sbmlL3V1Path|sbmlL3V2Path] [--julia=<exe>] [--skip=<number>] [--limit=<number>] [--skip-component-tags=<tag,...>] [--skip-test-tags=<tag,...>]');
   console.log('  fcts sbml-report --source=<index> --target=<directory> [--input-field=<field>] [--concurrency=<number>] [--skip=<number>] [--limit=<number>] [--skip-component-tags=<tag,...>] [--skip-test-tags=<tag,...>]');
   console.log('  fcts sbml-dynmsr-simulation --source=<index> --target=<directory> [--input-field=sbmlL2V5Path|sbmlL3V1Path|sbmlL3V2Path] [--concurrency=<number>] [--skip=<number>] [--limit=<number>] [--skip-component-tags=<tag,...>] [--skip-test-tags=<tag,...>]');
   console.log('  fcts sbml-hetasimulator-simulation --source=<index> --target=<directory> [--input-field=sbmlL2V5Path|sbmlL3V1Path|sbmlL3V2Path] [--concurrency=<number>] [--skip=<number>] [--limit=<number>] [--skip-component-tags=<tag,...>] [--skip-test-tags=<tag,...>] [--useCSwitcher]');
@@ -36,6 +37,11 @@ function printUsage() {
 
 async function main() {
   const [command, ...argumentsList] = process.argv.slice(2);
+
+  if (command === 'sbml-heta-dbsolve-simulation') {
+    await runSbmlDbsolveSimulation(parseOptions(argumentsList), path.resolve(__dirname, '..'), { viaHeta: true });
+    return;
+  }
 
   if (command === 'sbml-dbsolve-simulation') {
     await runSbmlDbsolveSimulation(parseOptions(argumentsList), path.resolve(__dirname, '..'));
