@@ -157,3 +157,44 @@ build reports for inspection.
 ## License
 
 See [LICENSE](LICENSE).
+
+## Simulate with DBSolve
+
+On Windows, install a DBSolve CLI build with its matching runtime files and
+`bl.slv` alongside it. Rebuild the index with `npm run index:sbml`, then run:
+
+```sh
+npx fcts sbml-dbsolve-simulation --source=cases/index \
+  --target=results/dbsolve-simulation --dbsolve="C:/path/to/dbsolve-cli.exe" \
+  --skip-component-tags=StoichiometryMath,CSymbolDelay,EventWithDelay,AlgebraicRule \
+  --skip-test-tags=FastReaction,VolumeConcentrationRates --limit=10
+```
+
+The target is deleted and recreated. `--skip` and `--limit` select cases in
+index order, including cases without L2V1. The runner is sequential and uses
+only L2V1. It imports each model, saves the SLV and both process logs, then
+simulates on the reference grid and compares the requested columns using the
+suite's absolute and relative tolerances. Output times must match within 1e-6.
+The runner passes `--accuracy=1e-10` for every case, overriding the saved solver
+tolerance. DBSolve uses this single value for both absolute and relative solver tolerances.
+Reference tolerances remain separate and are used for comparison. Other solver
+settings come from the imported model. For concentration-valued species, the runner
+requests compartment size at every output time and multiplies by it when the
+reference requests amount. `simulation.csv` contains the converted values;
+`simulation.tsv` preserves the raw DBSolve output. Missing L2V1 and unsupported
+time grids are marked `not-evaluated`. The runner compares amounts directly
+for species in zero-dimensional compartments when the reference requests
+amounts. For other amount-valued species, the runner reports an error because
+the type of quantity returned by DBSolve is unverified.
+Cases with unsupported variables, non-finite results, import or solver errors
+are reported as failures. Tag exclusions are supported using
+`--skip-component-tags` and `--skip-test-tags`. The report and badge follow the
+other simulation commands; process arguments and exit details are retained.
+
+Julia with the `JSON` and `Plots` packages generates a PNG overlay for each
+available reference variable. One Julia process handles the whole report, and
+the viewer links to the generated plots. Julia is found on `PATH` by default;
+use `--julia=<executable>` to select a particular installation. Plotting errors
+are recorded per case without changing the simulation or comparison status.
+Plots are generated only when conversion and comparison could be performed;
+an unsuccessful comparison still receives plots showing the differences.

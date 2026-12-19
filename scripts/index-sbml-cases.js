@@ -270,6 +270,7 @@ async function main() {
 
   const cases = [];
   let sbmlL2V5Count = 0;
+  let sbmlL2V1Count = 0;
   let sbmlL3V1Count = 0;
   let sbmlL3V2Count = 0;
   let simulationCount = 0;
@@ -301,10 +302,14 @@ async function main() {
         caseIndex.sbmlL2V5Path = relativeFilePath;
         sbmlL2V5Count += 1;
       }
+      if (file.isFile() && file.name === `${caseId}-sbml-l2v1.xml`) {
+        caseIndex.sbmlL2V1Path = relativeFilePath;
+        sbmlL2V1Count += 1;
+      }
     }
 
     caseIndex.simulation.speciesOutputsByInputField = {};
-    for (const inputField of ['sbmlL2V5Path', 'sbmlL3V1Path', 'sbmlL3V2Path']) {
+    for (const inputField of ['sbmlL2V1Path', 'sbmlL2V5Path', 'sbmlL3V1Path', 'sbmlL3V2Path']) {
       if (caseIndex[inputField]) {
         caseIndex.simulation.speciesOutputsByInputField[inputField] = await readSpeciesOutputs(
           casesPath,
@@ -328,6 +333,7 @@ async function main() {
     summary: {
       caseCount: caseDirectories.length,
       simulationCount,
+      sbmlL2V1Count,
       sbmlL2V5Count,
       sbmlL3V1Count,
       sbmlL3V2Count,

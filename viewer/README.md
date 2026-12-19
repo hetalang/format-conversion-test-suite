@@ -5,6 +5,8 @@ Dependency-free static page for viewing FCTS reports.
 - [`report/`](report/) displays an FCTS `report.json`.
 
 The viewer recognizes `success`, `failed`, and `not-evaluated` case statuses.
+DBSolve reports can include links to per-variable reference and simulation PNG
+overlays alongside other simulation plots.
 Use `not-evaluated` for cases intentionally excluded from assessment; they are
 shown in gray and can be filtered separately.
 When a report was run with `--skip-component-tags` or `--skip-test-tags`, the
